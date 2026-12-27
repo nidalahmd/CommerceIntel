@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {parseCSV,group,monthly,sum}=require('../dist/app.js');
+const raw=fs.readFileSync(path.join(__dirname,'../data/kaggle_preview.csv'),'utf8');
+const d=parseCSV(raw);
+assert.equal(d.rows.length,50);
+assert.equal(Math.round(sum(d.rows,'sales')*100),1808189);
+assert.equal(sum(d.rows,'quantity'),278);
+assert.equal(group(d.rows,'city')[0][0],'Yangon');
+assert.equal(monthly(d.rows).length,3);
+assert.equal(parseCSV(raw+'\n'+raw.split('\n')[1]).quality.duplicates,1);
+assert.throws(()=>parseCSV('Invoice ID,Sales\na,123'));
+assert.equal(d.rows.filter(r=>r.city==='Yangon').length,20);
+console.log('All dashboard tests passed');
+
+const full=parseCSV(fs.readFileSync(path.join(__dirname,'../data/cleaned_supermarket_sales.csv'),'utf8'));
+assert.equal(full.rows.length,1000);
+assert.equal(Math.round(sum(full.rows,'sales')*100),32296675);
+assert.equal(Math.round(sum(full.rows,'gross_income')*100),1537937);
+assert.equal(sum(full.rows,'quantity'),5510);
+assert.equal(full.rows.filter(r=>r.city==='Yangon').length,340);
+assert.equal(full.rows.filter(r=>r.customer_type==='Member').length,565);
+console.log('Full dataset tests passed.');

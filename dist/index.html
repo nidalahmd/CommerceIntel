@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CommerceIntel — retail sales analytics built with a reproducible Python and SQL pipeline.">
+<title>CommerceIntel | Retail Analytics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><div>Commerce<span>Intel</span><small>Retail analytics</small></div></div>
+  <nav aria-label="Main navigation"><button class="nav active" id="nav-dashboard">Overview</button><button class="nav" id="nav-method">Project methodology</button></nav>
+  <div class="side-info"><p class="side-label">DATA SOURCE</p><a href="https://www.kaggle.com/datasets/faresashraf1001/supermarket-sales" target="_blank" rel="noopener">Kaggle Supermarket Sales</a><p>Myanmar · 2019</p><span class="status" id="side-status">Loading dataset</span></div>
+  <div class="side-bottom"><small>Python · SQL · Power BI · Web</small><a class="source-link" href="commerceintel-source.zip" download>Download project source</a></div>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">SALES PERFORMANCE</div><h1 id="page-title">Retail overview</h1><p id="page-subtitle">Understand store performance, product demand and customer activity.</p></div><div class="actions"><button class="btn secondary" id="export">Export CSV</button><button class="btn primary" id="import">Import Kaggle CSV</button><input type="file" id="csvfile" accept=".csv,text/csv" hidden></div></header>
+<section id="dashboard">
+<div class="notice" id="notice" role="status"></div>
+<div class="filters">
+  <div><label for="month">Month</label><select id="month"></select></div>
+  <div><label for="city">City</label><select id="city"></select></div>
+  <div><label for="category">Product category</label><select id="category"></select></div>
+  <div><label for="customer_type">Customer type</label><select id="customer_type"></select></div>
+  <div><label for="payment">Payment method</label><select id="payment"></select></div>
+  <button id="reset" class="btn plain">Reset filters</button>
+</div>
+<div class="metrics">
+  <article class="metric"><p>Total sales</p><strong id="sales">—</strong><small>Including tax · source units</small></article>
+  <article class="metric"><p>Transactions</p><strong id="orders">—</strong><small>Distinct invoices</small></article>
+  <article class="metric"><p>Average order value</p><strong id="aov">—</strong><small>Sales / transactions</small></article>
+  <article class="metric"><p>Gross income</p><strong id="gross">—</strong><small>Recorded gross income</small></article>
+  <article class="metric"><p>Units sold</p><strong id="units">—</strong><small>Total item quantity</small></article>
+  <article class="metric"><p>Average rating</p><strong id="rating">—</strong><small>Out of 10</small></article>
+</div>
+<div class="chart-grid">
+  <article class="panel trend"><div class="panel-head"><div><h2>Daily sales trend</h2><p>Sales over time</p></div><span class="series"><i></i>Sales</span></div><div class="trend-chart" id="trend-chart" role="img" aria-label="Daily sales line chart"></div><div class="trend-detail" id="trend-detail"></div></article>
+  <article class="panel"><div class="panel-head"><div><h2>Product performance</h2><p>Categories by sales value</p></div></div><div class="bars" id="categories"></div></article>
+  <article class="panel"><div class="panel-head"><div><h2>Sales by city</h2><p>Share of selected sales</p></div></div><div class="bars" id="cities"></div></article>
+  <article class="panel"><div class="panel-head"><div><h2>Payment preferences</h2><p>Transactions by payment method</p></div></div><div class="payment-layout"><div id="donut" class="donut"><div><strong id="donut-count">—</strong><small>Orders</small></div></div><div id="payments" class="legend"></div></div></article>
+  <article class="panel segment"><div class="panel-head"><div><h2>Customer segmentation</h2><p>Average sales per transaction by customer type</p></div></div><div class="bars" id="segments"></div></article>
+</div>
+<article class="insights panel"><div><h2>Key observations</h2><p>Calculated from your current filters; not a forecast.</p></div><div class="insight-grid" id="insight-grid"></div></article>
+<article class="panel table-panel"><div class="panel-head"><div><h2>Transaction explorer</h2><p id="table-caption"></p></div><input aria-label="Search invoices or products" id="search" placeholder="Search invoices or products"></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>City</th><th>Category</th><th>Payment</th><th>Units</th><th>Sales</th><th>Rating</th></tr></thead><tbody id="transactions"></tbody></table></div><div class="pagination"><span id="pagecount"></span><div><button class="btn secondary" id="prev">Previous</button> <button class="btn secondary" id="next">Next</button></div></div></article>
+<footer>Data source: <a href="https://www.kaggle.com/datasets/faresashraf1001/supermarket-sales" target="_blank" rel="noopener">Fares Ashraf, Supermarket Sales Dataset, v2</a> (Apache 2.0 listing). Historical dataset, not live transactions.</footer>
+</section>
+<section id="method" hidden>
+<div class="panel methodology"><h2>From Kaggle data to a public dashboard</h2><p>This portfolio project uses the complete 1,000-row supermarket dataset cleaned in Python and analyzed in Power BI. The hosted dashboard reproduces those business metrics in an independent web interface. A self-contained MySQL script with all 1,000 records is included in the project download; it has not yet been executed in the student’s Workbench. The web build verifies data and aggregates using SQLite.</p>
+<div class="steps"><div><b>Extract</b><p>Download the original Kaggle CSV.</p></div><div><b>Transform</b><p>Normalize dates, validate amounts, deduplicate invoice IDs.</p></div><div><b>Load</b><p>Export the cleaned CSV and generate analytics data.</p></div><div><b>Analyze</b><p>Build SQL analysis and check the data against Power BI KPIs.</p></div><div><b>Visualize</b><p>Build a Power BI report and publish this web dashboard.</p></div></div>
+<h2>Reproduce the project</h2><p>Download the complete source archive, extract it, and run the commands in a terminal with Python 3.</p><pre>python pipeline.py data/cleaned_supermarket_sales.csv
+python -m http.server 8000 --directory dist</pre><p>The pipeline validates the supplied cleaned CSV and writes the web dashboard’s data files.</p><p><a class="btn primary inline" href="commerceintel-source.zip" download>Download source code</a> <a class="btn secondary inline" href="cleaned_sales.csv" download>Download cleaned dashboard CSV</a></p>
+<h2>Power BI report</h2><p>The Power BI report was built in Desktop using DAX measures, interactive charts and slicers. This hosted dashboard is a web recreation, not a Power BI embedded report. The native .pbix is not included because it was not provided.</p>
+<h2>Data quality &amp; scope</h2><ul><li>Use sales including tax, as provided in the file; currency is not specified in the source listing.</li><li>The dataset contains 1,000 historical transactions from January–March 2019. It is not a live store feed or a forecast.</li><li>Imported CSV data stays in this browser session. It is not uploaded or automatically published.</li><li>Gross income is reported using the dataset field; it is not net profit.</li></ul></div>
+</section>
+</main></div>
+<script src="app.js"></script>
+</body></html>
