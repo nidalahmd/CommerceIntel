@@ -13,6 +13,12 @@ CommerceIntel turns 1,000 historical supermarket transactions into practical ins
 
 [![Screenshot of the live CommerceIntel dashboard showing KPI cards, filters and sales trends](docs/dashboard-preview.jpg)](https://commerceintel.netlify.app/)
 
+## Power BI Desktop report
+
+![CommerceIntel report created in Power BI Desktop, showing DAX KPI cards, daily sales trend, product and city sales, customer segments, payment breakdown and the city slicer](docs/power-bi-desktop.webp)
+
+*Actual screenshot of the report built in Power BI Desktop during the guided analytics workflow. The all-cities view shows 1,000 transactions and total sales of 322.97K. The custom teal theme was applied in Power BI Desktop. This is the native BI report, separate from the interactive Netlify web recreation above.*
+
 ## Business questions
 
 - Which product categories and cities contribute the most to sales?
@@ -173,7 +179,7 @@ Average Rating = AVERAGE(Sales[rating])
 | Payment donut chart | Payment, Total Transactions | Which payment option is most used? |
 | Customer segmentation bar | Customer type, Average Transaction Value | Do member transactions have higher value? |
 
-Slicers for month, city, product category and customer type let the user narrow the analysis. The [Power BI guide](BI_GUIDE.md) includes the complete report-building steps. The Power BI Desktop report was created separately and is not embedded in the web application; the native workbook has not yet been uploaded.
+The native Power BI report includes a city slicer; the companion web dashboard adds month, product category, customer type and payment method filters. The [Power BI guide](BI_GUIDE.md) includes the complete report-building steps. The Power BI Desktop report was created separately and is not embedded in the web application; the actual Desktop report screenshot is included above, while the native workbook has not yet been uploaded.
 
 ### 6. Build the interactive web dashboard
 
@@ -222,6 +228,7 @@ Be accurate about contributions: the Python cleaning and Power BI report were bu
 | [sql/CommerceIntel_MySQL.sql](sql/CommerceIntel_MySQL.sql) | MySQL schema, embedded records, queries and reporting view |
 | [sql/schema.sql](sql/schema.sql) + [analysis.sql](sql/analysis.sql) | SQLite schema and independently executable analytics |
 | [BI_GUIDE.md](BI_GUIDE.md) | Power BI field setup, exact DAX measures and visual mapping |
+| [docs/power-bi-desktop.webp](docs/power-bi-desktop.webp) | Actual Power BI Desktop report screenshot |
 | [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) | 25 technical and business interview questions with answers |
 | [pipeline.py](pipeline.py) | Validated ETL, reconciliation and dashboard JSON generation |
 | [dist/](dist/) | Static web application and dashboard exports |
